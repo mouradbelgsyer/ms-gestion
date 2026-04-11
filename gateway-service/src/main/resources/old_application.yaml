@@ -1,0 +1,27 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-service
+              #mode statique
+              #uri: http://localhost:8081
+              #mode dynamique
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+               #- Path=/customers
+               - Path=/customers/**
+            - id: inventory-service
+              #mode statique
+              #uri: http://localhost:8082
+              #MODE DYNAMIQUE
+              uri: lb://INVENTORY-SERVICE
+              predicates:
+                #- Path=/products
+                - Path=/products/**
+
+
+
+
+

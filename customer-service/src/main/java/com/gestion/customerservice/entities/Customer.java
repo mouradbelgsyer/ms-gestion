@@ -1,0 +1,20 @@
+package com.gestion.customerservice.entities;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "customer")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Customer {
+
+    @Id
+    private Long id;
+    private String name;
+    private String email;
+    private String phone;
+    private String identity;
+}

@@ -1,0 +1,32 @@
+.container {
+  width: 80%;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+}
+
+.label {
+  width: 120px;
+  font-weight: bold;
+}
+
+.input-small {
+  width: 80px;
+}
+
+.active {
+  background-color: #d1f0ff !important;
+}
