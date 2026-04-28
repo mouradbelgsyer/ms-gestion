@@ -1,4 +1,4 @@
-package com.gestion.billingservice.repository;
+package com.gestion.billingservice.repositories;
 
 import com.gestion.billingservice.entities.Bill;
 import org.springframework.data.jpa.repository.JpaRepository;

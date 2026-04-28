@@ -1,8 +1,10 @@
 package com.gestion.billingservice.entities;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.gestion.billingservice.model.Customer;
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.util.Date;
 import java.util.List;
 
@@ -15,7 +17,7 @@ import java.util.List;
 public class Bill {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // correction ici
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private Date billingDate;
@@ -25,4 +27,7 @@ public class Bill {
     @OneToMany(mappedBy = "bill", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JsonManagedReference
     private List<ProductItem> productItems;
+
+    @Transient
+    private Customer customer;
 }

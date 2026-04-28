@@ -1,0 +1,4 @@
+2026-04-24 22:06:23.876419+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Erreur de syntaxe dans l'instruction SQL "SELECT * FROM BILL PRODUCT_ITEM [*]PRODUCT_ITEM PRODUCT_ITEM"
+Syntax error in SQL statement "SELECT * FROM BILL PRODUCT_ITEM [*]PRODUCT_ITEM PRODUCT_ITEM"; SQL statement:
+SELECT * FROM BILL PRODUCT_ITEM PRODUCT_ITEM PRODUCT_ITEM [42000-240]

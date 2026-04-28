@@ -1,0 +1,81 @@
+<div class="container mt-4">
+
+  <!-- FORMULAIRE -->
+  <div class="card shadow-sm mb-4" [ngClass]="editMode ? 'border-warning' : 'border-primary'">
+    <div class="card-header text-white" [ngClass]="editMode ? 'bg-warning text-dark' : 'bg-primary'">
+      <h6 class="mb-0">
+        <i class="bi me-2" [ngClass]="editMode ? 'bi-pencil-square' : 'bi-person-plus-fill'"></i>
+        {{ editMode ? 'Modification du Client n°' + currentCustomerId : 'Nouveau Client' }}
+      </h6>
+    </div>
+    <div class="card-body bg-light">
+      <form [formGroup]="customerForm" (ngSubmit)="handleSaveCustomer()">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fw-bold small">Nom complet</label>
+            <input type="text" formControlName="name" class="form-control form-control-sm shadow-none">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold small">Email</label>
+            <input type="email" formControlName="email" class="form-control form-control-sm shadow-none">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-bold small">Téléphone</label>
+            <input type="text" formControlName="phone" class="form-control form-control-sm shadow-none">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-bold small">Réf. Client</label>
+            <input type="text" formControlName="customerRef" class="form-control form-control-sm shadow-none">
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" [disabled]="customerForm.invalid" class="btn w-100 shadow-sm btn-sm"
+                    [ngClass]="editMode ? 'btn-warning' : 'btn-success'">
+              <i class="bi bi-check-lg me-1"></i>
+              {{ editMode ? 'Mettre à jour' : 'Enregistrer' }}
+            </button>
+          </div>
+        </div>
+        <div *ngIf="editMode" class="mt-2 text-end">
+          <button type="button" class="btn btn-link btn-sm text-danger text-decoration-none" (click)="resetFormAndRefresh()">
+            <i class="bi bi-x-circle me-1"></i>Annuler la modification
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <h6 class="mb-0">Liste Globale des Clients ({{customers.length}})</h6>
+      <button (click)="handleGetCustomers()" class="btn btn-sm btn-outline-light"><i class="bi bi-arrow-clockwise"></i></button>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+        <tr>
+          <th class="ps-3">ID</th><th>Nom</th><th>Email</th><th>Téléphone</th><th>Réf. Client</th><th class="text-center">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let c of customers">
+          <td class="ps-3"><span class="badge bg-light text-dark border">{{c.id}}</span></td>
+          <td class="fw-bold">{{c.name}}</td>
+          <td>{{c.email}}</td>
+          <td>{{c.phone}}</td>
+          <!-- Affichage en noir sobre -->
+          <td><span class="text-dark fw-medium">{{c.customerRef}}</span></td>
+          <td class="text-center">
+            <button (click)="handleEditClick(c)" class="btn btn-sm btn-outline-warning me-1 border-0">
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button (click)="handleDeleteCustomer(c)" class="btn btn-sm btn-outline-danger border-0">
+              <i class="bi bi-trash3-fill"></i>
+            </button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
